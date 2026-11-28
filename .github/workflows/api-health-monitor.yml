@@ -1,0 +1,15 @@
+name: API Health Monitor
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check RapidAPI Render Gateway /health
+        run: |
+          curl -fsS --max-time 45 https://unified-intelligence-rapidapi.onrender.com/health
+          echo ""
