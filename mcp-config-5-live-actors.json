@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-live-intelligence": {
+      "url": "https://mcp.apify.com/?actors=chimsedinang94/ats-jobs-intelligence,chimsedinang94/shopify-app-store-intelligence,chimsedinang94/apple-app-store-intelligence,chimsedinang94/chrome-web-store-intelligence,chimsedinang94/substack-intelligence",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_API_TOKEN}"
+      }
+    }
+  }
+}

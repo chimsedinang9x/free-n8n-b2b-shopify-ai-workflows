@@ -1,0 +1,105 @@
+{
+  "name": "Daily Shopify Competitor 1-2 Star Review Alert (Apify PPE)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 24 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/chimsedinang94~shopify-app-store-intelligence/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"appUrlsOrSlugs\": [\"klaviyo-email-marketing\", \"judge-me-reviews\"],\n  \"includeReviews\": true,\n  \"maxReviewsPerApp\": 25,\n  \"maxTotalItems\": 60\n}",
+        "options": {}
+      },
+      "id": "apify-shopify-run",
+      "name": "Scrape Competitor Shopify Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "leftValue": "={{ $json.recordType }}",
+              "rightValue": "review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.reviewRating }}",
+              "rightValue": 2,
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-low-stars",
+      "name": "Filter 1-2 Star Churn Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `[Shopify Churn Signal] ${$json.appName} got ${$json.reviewRating}★ from ${$json.reviewerName} (${$json.reviewerCountry || 'N/A'}): \"${($json.reviewBody || '').slice(0, 280)}\"` }) }}",
+        "options": {}
+      },
+      "id": "notify-slack",
+      "name": "Send Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Every 24 Hours": {
+      "main": [[{ "node": "Scrape Competitor Shopify Reviews", "type": "main", "index": 0 }]]
+    },
+    "Scrape Competitor Shopify Reviews": {
+      "main": [[{ "node": "Filter 1-2 Star Churn Signals", "type": "main", "index": 0 }]]
+    },
+    "Filter 1-2 Star Churn Signals": {
+      "main": [[{ "node": "Send Alert to Slack", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
