@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "apify-intelligence-suite": {
+      "url": "https://mcp.apify.com/?actors=chimsedinang94/ats-jobs-intelligence,chimsedinang94/shopify-app-store-intelligence,chimsedinang94/apple-app-store-intelligence,chimsedinang94/chrome-web-store-intelligence,chimsedinang94/substack-intelligence,chimsedinang94/yc-startups-intelligence,chimsedinang94/hacker-news-intelligence,chimsedinang94/github-repo-intelligence,chimsedinang94/academic-research-intelligence,chimsedinang94/remote-jobs-intelligence,chimsedinang94/website-contact-tech-intelligence,chimsedinang94/google-news-rss-intelligence,chimsedinang94/google-play-store-intelligence,chimsedinang94/shopify-store-products-intelligence,chimsedinang94/domain-whois-rdap-intelligence,chimsedinang94/polymarket-dexscreener-intelligence,chimsedinang94/sec-edgar-filings-intelligence,chimsedinang94/huggingface-ai-intelligence,chimsedinang94/podcasts-rss-intelligence,chimsedinang94/clinical-trials-intelligence",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_API_TOKEN}"
+      }
+    }
+  }
+}
